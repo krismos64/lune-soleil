@@ -46,6 +46,22 @@ entrée client), mais LS-258 exige l'audit à zéro.
   avertissements Edge Runtime sur `src/lib/journal.ts` sont antérieurs, aucun
   fichier source touché.
 
+## Déploiement
+
+PR #715 fusionnée en rebase, image publiée, puis « Déployer en production »
+avec l'accord de Christophe (run 47290110900) : `9af0923` vers `d06ecc4`,
+lune-soleil.fr, smartplanning.fr et analytics.smartplanning.fr à 200. Les
+paquets touchés relèvent de l'outillage, le déploiement referme seulement
+l'écart entre `main` et la production.
+
+## Search Console, LS-334
+
+Relevé fait par Claude dans le navigateur de Christophe, rapport « Fiches de
+marchand », mise à jour Google du 3 décembre : `deliveryTime` manquant sur
+**0 élément**, validation « Sans objet » ; `hasMerchantReturnPolicy` et
+`shippingDetails` à 0, « Réussi » ; 3 fiches valides, 0 non valide.
+Commentaire 19596 sur LS-334.
+
 ## Dérives
 
 - CI de la PR #715 rouge au contrôle 9a : `docs/DEVELOPPEMENT.md` annonçait
@@ -59,9 +75,8 @@ rejoué après `nvm use`.
 
 - Aucun ticket, arbitrage de Christophe.
 - #714 à fermer au premier nocturne vert.
-- LS-334 : verdict de validation `deliveryTime` dans la Search Console à relever.
+- LS-334 : soldée côté Google, plus rien en attente.
 
 ## Prochaine étape
 
-Nocturne suivant vert, puis fermer #714. Relever le verdict `deliveryTime`
-dans la Search Console.
+Nocturne suivant vert, puis fermer #714.
