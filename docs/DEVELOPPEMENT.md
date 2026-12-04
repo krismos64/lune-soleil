@@ -117,7 +117,7 @@ npm run format:check # Prettier en vérification, ce que rejoue la chaîne
 `format:check` échoue sans rien réécrire, c'est la forme employée par la chaîne
 d'intégration. `npm run format` corrige sur place, à lancer avant de commiter.
 
-`npm audit` doit rester à **zéro vulnérabilité**. Dix overrides y contribuent,
+`npm audit` doit rester à **zéro vulnérabilité**. Onze overrides y contribuent,
 documentés dans `package.json` avec la condition de leur retrait.
 
 Un override vise la version corrigée **sans franchir de version majeure chez le
@@ -126,6 +126,11 @@ ESLint, dont le `minimatch` d'alors appelait l'ancienne API ; passer de 5.0.8 à
 5.0.9 ne pose aucun problème puisque `minimatch` est désormais en 10.x. Après
 tout override, relancer les commandes que la dépendance sert, un audit vert ne
 prouvant pas que la chaîne fonctionne.
+
+Un override en `^` **ne monte pas le verrou** : `minimatch` à `^11.0.1`
+couvrait la version corrigée 11.0.10 et `package-lock.json` restait sur
+11.0.3, vulnérable (4 décembre 2026). Relever le plancher de la plage à la
+version corrigée, puis vérifier par `npm ls` la version réellement installée.
 
 **Une exception existe depuis le 18 août 2026**, `deepmerge-ts` en 8.x quand
 `@prisma/config` épingle 7.1.5 : aucune correction n'existait dans la branche
