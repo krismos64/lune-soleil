@@ -48,7 +48,11 @@ entrée client), mais LS-258 exige l'audit à zéro.
 
 ## Dérives
 
-Aucune. `npm audit fix --dry-run` refusait de tourner sous Node 26 (`engines`),
+- CI de la PR #715 rouge au contrôle 9a : `docs/DEVELOPPEMENT.md` annonçait
+  « dix overrides » pour onze. Compte corrigé, et le piège du verrou y est
+  écrit. `verifier-config-claude.sh` n'avait pas été rejoué en local avant
+  le premier push.
+- `npm audit fix --dry-run` refusait de tourner sous Node 26 (`engines`),
 rejoué après `nvm use`.
 
 ## État des tickets
